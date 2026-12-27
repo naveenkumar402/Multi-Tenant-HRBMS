@@ -43,7 +43,7 @@ public class JwtFilter extends OncePerRequestFilter{
         		throw new InvalidTokenException("Login to access");
         	}
         	
-        }catch ( |JwtException e) {
+        }catch (JwtException e) {
 			// TODO: handle exception
 		}
         if(username != null && SecurityContextHolder.getContext().getAuthentication() ==null) {
