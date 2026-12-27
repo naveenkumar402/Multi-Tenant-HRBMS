@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -30,6 +31,15 @@ public class HrManagementSystemApplication implements CommandLineRunner{
 	@Autowired
 	private NamedParameterJdbcTemplate jdbcTemplate;
 	
+	@Value("${app.admin.email}")
+	private String adminEmail;
+	
+	@Value("${app.admin.password}")
+	private String adminPassword;
+	
+	@Value("${app.admin.mobile}")
+	private long adminMobile;
+	
 	
 	
 	@Override
@@ -37,9 +47,9 @@ public class HrManagementSystemApplication implements CommandLineRunner{
 		Employee employee=new Employee();
 		employee.setFirstName("Naveen");
 		employee.setLastName("kumar");
-		employee.setEmail("dnaveenkumar402@gmail.com");
-		employee.setPassword(encoder.encode("naveen@123"));
-		employee.setMobile(7010717858l);
+		employee.setEmail(adminEmail);
+		employee.setPassword(encoder.encode(adminPassword));
+		employee.setMobile(adminMobile);
 		employee.setUsername(employee.getEmail());
 		employee.setRole("CEO");
 		if(!employeeDao.isPresent(employee)) {
