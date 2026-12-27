@@ -1,6 +1,7 @@
 package com.ksv.hrms.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Component;
@@ -23,12 +24,14 @@ public class EmailService {
 	private MimeMessageHelper messageHelper;
 	@Autowired
 	private JavaMailSender javaMailSender;
+	@Value("${spring.mail.username}")
+	private String fromEmail;
 	
 	public void sendLeaveResponse(LeaveRequest leaveRequest,String toEmail) throws MessagingException {
 		
 		mimeMessage=javaMailSender.createMimeMessage();
 		messageHelper=new MimeMessageHelper(mimeMessage);
-		messageHelper.setFrom("dnaveenkumar402@gmail.com");
+		messageHelper.setFrom(fromEmail);
 		messageHelper.setTo(toEmail);
 		if(leaveRequest.isHeadapproval()==true && leaveRequest.isHrApproval()==true) {
 			messageHelper.setSubject("Leave request approved");
