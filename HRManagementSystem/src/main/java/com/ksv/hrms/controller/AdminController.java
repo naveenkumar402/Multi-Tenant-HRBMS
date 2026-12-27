@@ -50,7 +50,7 @@ public class AdminController {
 	@Autowired
 	private PdfGenerator pdfGenerator;
 	
-	@PostAuthorize("hasAuthourity('ADMIN')")
+	@PostAuthorize("hasAuthority('ADMIN')")
 	@PostMapping("/tenants")
 	public ResponseEntity<?> createTenant(@RequestBody Tenant tenant){
 		return ResponseEntity.ok(tenantService.saveTenant(tenant));
@@ -77,7 +77,7 @@ public class AdminController {
 		return ResponseEntity.ok(employeeService.getAllEmployee());
 	}
 	
-	@PreAuthorize("hasAuthourity('ADMIN')")
+	@PreAuthorize("hasAuthority('ADMIN')")
 	@PutMapping("/tenants/{uuid}")
 	public ResponseEntity<String> updateTenant(@PathVariable String uuid,
 			@RequestBody Tenant tenant){
