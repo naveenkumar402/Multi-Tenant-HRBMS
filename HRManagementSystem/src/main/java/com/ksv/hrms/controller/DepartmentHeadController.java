@@ -19,12 +19,12 @@ public class DepartmentHeadController {
 	@Autowired
 	private LeaveRequestsService leaveReqService;
 	
-	@PreAuthorize("hasAnyAuthority('HEAD','HR'))")
+	@PreAuthorize("hasAnyAuthority('HEAD','HR')")
 	@GetMapping("/leaves")
 	public ResponseEntity<?> getLeaveRequests(){
 		return ResponseEntity.ok(leaveReqService.getAllRequests());
 	}
-	@PreAuthorize("hasAnyAuthority('HEAD','HR'))")
+	@PreAuthorize("hasAnyAuthority('HEAD','HR')")
 	@PutMapping("/leaves/{uuid}/approve")
 	public ResponseEntity<String> approveLeaveRequest(@PathVariable String uuid){
 		try {
@@ -34,7 +34,7 @@ public class DepartmentHeadController {
 		}
 	}
 	
-	@PreAuthorize("hasAnyAuthority('HEAD','HR'))")
+	@PreAuthorize("hasAnyAuthority('HEAD','HR')")
 	@PutMapping("/leaves/{uuid}/reject")
 	public ResponseEntity<String> rejectLeaveRequest(@PathVariable String uuid){
 		try {
